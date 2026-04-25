@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UGSYSTEMS — Business Automation Agency</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #2D4A35;
+      --green-light: #3a5e44;
+      --green-glow: rgba(45,74,53,0.4);
+      --cream: #F0EAD6;
+      --cream-dim: rgba(240,234,214,0.6);
+      --cream-faint: rgba(240,234,214,0.08);
+      --dark: #0C0D0B;
+      --dark2: #111310;
+      --dark3: #161814;
+      --border: rgba(240,234,214,0.1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* NOISE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      background: rgba(12,13,11,0.7);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-logo img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+    }
+
+    .nav-logo span {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      color: var(--cream);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--cream-dim);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--cream); }
+
+    .nav-cta {
+      background: var(--green);
+      color: var(--cream) !important;
+      padding: 10px 22px;
+      border-radius: 4px;
+      font-weight: 500 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--green-light) !important; color: var(--cream) !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 60%, rgba(45,74,53,0.25) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 20% 80%, rgba(45,74,53,0.1) 0%, transparent 60%);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--green-light);
+      border: 1px solid rgba(45,74,53,0.5);
+      padding: 6px 16px;
+      border-radius: 2px;
+      margin-bottom: 28px;
+      position: relative;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+      max-width: 900px;
+      position: relative;
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--green-light);
+      position: relative;
+    }
+
+    .hero-sub {
+      margin-top: 24px;
+      font-size: 1.1rem;
+      color: var(--cream-dim);
+      max-width: 520px;
+      line-height: 1.7;
+      font-weight: 300;
+      position: relative;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .hero-actions {
+      margin-top: 40px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      animation: fadeUp 0.8s 0.45s ease both;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: var(--cream);
+      padding: 14px 32px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { background: var(--green-light); transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--cream-dim);
+      padding: 14px 32px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover { border-color: var(--cream-dim); color: var(--cream); transform: translateY(-2px); }
+
+    /* STATS */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 64px;
+      margin-top: 72px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+      position: relative;
+      animation: fadeUp 0.8s 0.6s ease both;
+      flex-wrap: wrap;
+    }
+
+    .stat-item { text-align: center; }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--cream);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--cream-dim);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* SERVICES */
+    .section {
+      padding: 100px 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--green-light);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 800;
+      color: var(--cream);
+      line-height: 1.1;
+      max-width: 600px;
+      margin-bottom: 64px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .service-card {
+      background: var(--dark2);
+      padding: 40px 36px;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 2px;
+      height: 0;
+      background: var(--green);
+      transition: height 0.4s ease;
+    }
+
+    .service-card:hover::before { height: 100%; }
+    .service-card:hover { background: var(--dark3); }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--cream-faint);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+
+    .service-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+
+    .service-desc {
+      font-size: 0.88rem;
+      color: var(--cream-dim);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    /* PRICING */
+    .pricing-section {
+      padding: 100px 48px;
+      background: var(--dark2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pricing-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 0;
+    }
+
+    .pricing-card {
+      border: 1px solid var(--border);
+      padding: 40px 32px;
+      background: var(--dark);
+      border-radius: 4px;
+      position: relative;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .pricing-card:hover { border-color: rgba(45,74,53,0.5); transform: translateY(-4px); }
+
+    .pricing-card.featured {
+      border-color: var(--green);
+      background: linear-gradient(160deg, rgba(45,74,53,0.15) 0%, var(--dark) 60%);
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: -12px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--green);
+      color: var(--cream);
+      font-size: 0.7rem;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 2px;
+    }
+
+    .pricing-tier {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      margin-bottom: 16px;
+    }
+
+    .pricing-price {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--cream);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .pricing-price span {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--cream-dim);
+    }
+
+    .pricing-desc {
+      font-size: 0.85rem;
+      color: var(--cream-dim);
+      margin-bottom: 28px;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 36px;
+    }
+
+    .pricing-features li {
+      font-size: 0.85rem;
+      color: var(--cream-dim);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pricing-features li::before {
+      content: '✓';
+      color: var(--green-light);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .pricing-btn {
+      display: block;
+      text-align: center;
+      padding: 13px 24px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      transition: all 0.2s;
+    }
+
+    .pricing-btn-outline {
+      border: 1px solid var(--border);
+      color: var(--cream-dim);
+    }
+
+    .pricing-btn-outline:hover { border-color: var(--cream-dim); color: var(--cream); }
+
+    .pricing-btn-solid {
+      background: var(--green);
+      color: var(--cream);
+    }
+
+    .pricing-btn-solid:hover { background: var(--green-light); }
+
+    /* ABOUT */
+    .about-section {
+      padding: 100px 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--green-light);
+      margin-bottom: 16px;
+    }
+
+    .about-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 800;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .about-body {
+      font-size: 0.95rem;
+      color: var(--cream-dim);
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 16px;
+    }
+
+    .about-visual {
+      background: var(--dark2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-visual-inner {
+      width: 120px;
+      height: 120px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 60px rgba(45,74,53,0.5);
+    }
+
+    .about-visual-inner img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .about-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(45,74,53,0.15) 0%, transparent 70%);
+    }
+
+    /* LEAD CAPTURE */
+    .lead-section {
+      background: var(--dark2);
+      border-top: 1px solid var(--border);
+      padding: 100px 48px;
+    }
+
+    .lead-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .lead-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .lead-sub {
+      font-size: 0.95rem;
+      color: var(--cream-dim);
+      margin-bottom: 36px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .lead-form {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .lead-input {
+      flex: 1;
+      min-width: 220px;
+      background: var(--dark);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      padding: 14px 18px;
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .lead-input::placeholder { color: rgba(240,234,214,0.3); }
+    .lead-input:focus { border-color: var(--green); }
+
+    .lead-btn {
+      background: var(--green);
+      color: var(--cream);
+      border: none;
+      padding: 14px 28px;
+      border-radius: 4px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      letter-spacing: 0.06em;
+    }
+
+    .lead-btn:hover { background: var(--green-light); }
+
+    .lead-note {
+      margin-top: 14px;
+      font-size: 0.75rem;
+      color: rgba(240,234,214,0.3);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 40px 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      color: var(--cream-dim);
+    }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: rgba(240,234,214,0.3);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .section { padding: 72px 20px; }
+      .pricing-section { padding: 72px 20px; }
+      .about-section { grid-template-columns: 1fr; padding: 72px 20px; gap: 40px; }
+      .about-visual { aspect-ratio: 16/9; }
+      .lead-section { padding: 72px 20px; }
+      footer { padding: 32px 20px; flex-direction: column; align-items: flex-start; }
+      .stats { gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <img src="https://i.imgur.com/placeholder.png" alt="UG" id="nav-logo-img" onerror="this.style.display='none'"/>
+      <span>UGSYSTEMS</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="https://calendly.com/spikeycatipus/30min" target="_blank" class="nav-cta">Book a Call</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-eyebrow">Business Automation Agency</div>
+    <h1>Automate the work.<br/><em>Scale the results.</em></h1>
+    <p class="hero-sub">UGSYSTEMS builds custom automation systems — AI chatbots, CRM integrations, and workflows that run your business while you focus on growth.</p>
+    <div class="hero-actions">
+      <a href="https://calendly.com/spikeycatipus/30min" target="_blank" class="btn-primary">Book a Free Call</a>
+      <a href="#services" class="btn-secondary">See What We Do</a>
+    </div>
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Remote & Global</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">AI Systems Running</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Core Services</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">Fast</div>
+        <div class="stat-label">Turnaround</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section">
+      <div class="section-label reveal">What We Build</div>
+      <h2 class="section-title reveal">Everything your business needs to run smarter.</h2>
+      <div class="services-grid reveal">
+        <div class="service-card">
+          <div class="service-icon">🌐</div>
+          <div class="service-name">Website Design</div>
+          <div class="service-desc">High-converting, professional websites built to represent your brand and turn visitors into clients.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🤖</div>
+          <div class="service-name">AI Chatbots</div>
+          <div class="service-desc">Custom AI concierges that handle inquiries, qualify leads, and book appointments — around the clock.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">⚡</div>
+          <div class="service-name">Workflow Automation</div>
+          <div class="service-desc">Eliminate repetitive tasks. We build automated pipelines that save your team hours every single week.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🔗</div>
+          <div class="service-name">CRM Integration</div>
+          <div class="service-desc">Connect your tools. We integrate CRMs so your leads, contacts, and deals are always in sync.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📈</div>
+          <div class="service-name">SEO Optimization</div>
+          <div class="service-desc">Get found online. We optimize your site to rank higher and attract the right customers organically.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🧠</div>
+          <div class="service-name">Custom AI Systems</div>
+          <div class="service-desc">Need something unique? We design bespoke AI-powered tools tailored to your specific business needs.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="pricing-section">
+    <div class="pricing-inner">
+      <div class="section-label reveal">Transparent Pricing</div>
+      <h2 class="section-title reveal">Simple plans.<br/>Serious results.</h2>
+      <div class="pricing-grid reveal">
+
+        <div class="pricing-card">
+          <div class="pricing-tier">Starter</div>
+          <div class="pricing-price">$500<span>/mo</span></div>
+          <div class="pricing-desc">Perfect for small businesses getting started with automation.</div>
+          <ul class="pricing-features">
+            <li>1-page website design</li>
+            <li>Basic AI chatbot</li>
+            <li>1 workflow automation</li>
+            <li>Monthly check-in call</li>
+            <li>Email support</li>
+          </ul>
+          <a href="https://calendly.com/spikeycatipus/30min" target="_blank" class="pricing-btn pricing-btn-outline">Get Started</a>
+        </div>
+
+        <div class="pricing-card featured">
+          <div class="pricing-badge">Most Popular</div>
+          <div class="pricing-tier">Pro</div>
+          <div class="pricing-price">$1,200<span>/mo</span></div>
+          <div class="pricing-desc">For growing businesses ready to automate at scale.</div>
+          <ul class="pricing-features">
+            <li>Full website design</li>
+            <li>Advanced AI chatbot</li>
+            <li>Up to 5 automations</li>
+            <li>CRM integration</li>
+            <li>SEO optimization</li>
+            <li>Priority support</li>
+          </ul>
+          <a href="https://calendly.com/spikeycatipus/30min" target="_blank" class="pricing-btn pricing-btn-solid">Book a Call</a>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-tier">Enterprise</div>
+          <div class="pricing-price">Custom</div>
+          <div class="pricing-desc">Full-scale automation suite built around your operation.</div>
+          <ul class="pricing-features">
+            <li>Everything in Pro</li>
+            <li>Unlimited automations</li>
+            <li>Custom AI systems</li>
+            <li>Dedicated account manager</li>
+            <li>Weekly strategy calls</li>
+            <li>24/7 support</li>
+          </ul>
+          <a href="https://calendly.com/spikeycatipus/30min" target="_blank" class="pricing-btn pricing-btn-outline">Let's Talk</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-section">
+      <div class="reveal">
+        <div class="about-label">About UGSYSTEMS</div>
+        <h2 class="about-title">Built by operators, for business owners.</h2>
+        <p class="about-body">UGSYSTEMS is a remote business automation agency helping entrepreneurs and companies work smarter. We combine cutting-edge AI tools with practical systems design to build infrastructure that runs — so you don't have to do everything manually.</p>
+        <p class="about-body">We operate globally and move fast. No bloated agencies. No fluff. Just systems that work.</p>
+        <a href="https://calendly.com/spikeycatipus/30min" target="_blank" class="btn-primary" style="margin-top:16px; display:inline-block;">Book a Free Strategy Call</a>
+      </div>
+      <div class="about-visual reveal">
+        <div class="about-visual-inner">
+          <img src="/mnt/user-data/uploads/IMG_7057.jpeg" alt="UGSYSTEMS Logo" onerror="this.parentElement.innerHTML='<span style=\'font-family:Syne,sans-serif;font-weight:800;font-size:1.8rem;color:#F0EAD6;\'>UG</span>'"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEAD CAPTURE -->
+  <section class="lead-section">
+    <div class="lead-inner reveal">
+      <h2 class="lead-title">Ready to automate your business?</h2>
+      <p class="lead-sub">Drop your email and we'll reach out with a free audit of where automation can save you the most time.</p>
+      <div class="lead-form">
+        <input type="email" class="lead-input" placeholder="your@email.com" />
+        <button class="lead-btn" onclick="handleLead()">Get Free Audit</button>
+      </div>
+      <p class="lead-note">No spam. No fluff. Just a real conversation.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">UGSYSTEMS</div>
+    <div class="footer-copy">© 2025 UGSYSTEMS. All rights reserved.</div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Lead capture
+    function handleLead() {
+      const input = document.querySelector('.lead-input');
+      const val = input.value.trim();
+      if (!val || !val.includes('@')) {
+        input.style.borderColor = '#c0392b';
+        setTimeout(() => input.style.borderColor = '', 1200);
+        return;
+      }
+      input.value = '';
+      input.placeholder = '✓ Got it! We\'ll be in touch soon.';
+      input.style.borderColor = '#2D4A35';
+    }
+  </script>
+
+</body>
+</html>
